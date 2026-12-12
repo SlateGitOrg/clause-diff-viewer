@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clause-diff-viewer"
+version = "0.1.0"
+description = "Clause-level redlines for vendor terms and DPAs that separate renumbered, moved and moved-and-edited clauses."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "clause-diff-viewer contributors" }]
+keywords = ["natural-language-processing", "document-comparison", "legal-tech", "tf-idf"]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6.100"]
+
+[project.scripts]
+clause-diff-viewer = "clause_diff_viewer.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clause_diff_viewer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/clause_diff_viewer/_templates.py" = ["E501"]
